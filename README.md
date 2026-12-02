@@ -36,7 +36,7 @@ I am Mohammad Belal Zaqaibeh, known online as BELMO, a fourth-year Artificial In
 | Reinforcement learning | Rainbow DQN Lunar Lander — 20/20 successful final simulation test episodes. |
 | Defensive security ML | Intrusion detection — macro recall of 0.98 in the documented class-weighted experiment. |
 | Autonomous systems | ROS 2 Jazzy warehouse simulation — 13 nodes; sensing, planning, coordination and safety supervision. |
-| Intelligent agents | Elemental Nexus (VOID) — team research on reproducible procedural environments and hidden-rule discovery. |
+| Intelligent agents | Elemental Nexus (VOID) — research prototype developed by BELMO on reproducible procedural environments and hidden-rule discovery. |
 | Embedded research | Wireless communications graduation project — grade 98/100. |
 
 [Research methodology and limitations](https://iambelmo.github.io/research/) · [Robotics portfolio](https://iambelmo.github.io/robotics/) · [Achievements and credentials](https://iambelmo.github.io/achievements/)
@@ -49,11 +49,11 @@ Research metrics are reported from project documentation, not independently audi
 | :--- | :--- | :--- |
 | **BELMO CITY 7** | Godot 4 and ROS 2 Jazzy emergency-response simulation; supplied validation reports 46 Python tests and eight camera checks. | [Robotics portfolio](https://iambelmo.github.io/robotics/) |
 | **Warehouse ROS2** | Educational ROS 2 workspace with eight packages and thirteen nodes, custom navigation action and reset service. | [Robotics portfolio](https://iambelmo.github.io/robotics/) |
-| **Elemental Nexus** | Team research, Week 1 environment foundation; supplied test log records 147 passing tests. No trained agent in this milestone. | [Robotics portfolio](https://iambelmo.github.io/robotics/) |
-| **MovieSearch** | Python/Tkinter review retrieval with TF-IDF, cosine similarity, caching and ten unit tests. | [Software portfolio](https://iambelmo.github.io/software/) |
+| **Elemental Nexus** | Week 1 environment foundation developed by BELMO; supplied test log records 147 passing tests. No trained agent in this milestone. | [Robotics portfolio](https://iambelmo.github.io/robotics/) |
+| **MovieSearch** | Python/Tkinter review retrieval developed by BELMO with TF-IDF, cosine similarity, caching and ten unit tests. | [Software portfolio](https://iambelmo.github.io/software/) |
 | **Diabetic Retinopathy Research** | Experimental CNN research with patient-aware splitting, attention, Grad-CAM and phased evaluation. | [Research portfolio](https://iambelmo.github.io/research/) |
 
-The project links above are public portfolio descriptions, not public source repositories. The recovered code is being prepared for separate repositories; research and team work require publication review. Reported historical tests were not rerun in this documentation update.
+The project links above are public portfolio descriptions, not public source repositories. The recovered code is hosted in private repositories; academic publication requirements and release permissions should be reviewed before public access. Reported historical tests were not rerun in this documentation update.
 
 ## Engineering toolkit
 
