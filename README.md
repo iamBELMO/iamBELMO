@@ -18,15 +18,20 @@ I am Mohammad Belal Zaqaibeh, known online as BELMO, a fourth-year Artificial In
 
 محمد بلال زقيبه (BELMO) — طالب ذكاء اصطناعي وروبوتات في جامعة جدارا بالأردن، ومطور برمجيات وباحث تقني وصاحب مبادرة BELMO LABS. أعمل على الأنظمة الذكية والمحاكاة والأبحاث والتطبيقات التعليمية.
 
-## Selected engineering work
+## Featured engineering projects
 
-| Project | Technical focus | Explore |
+Six selected projects showing robotics, applied AI, full-stack development and interactive systems. Public code links are shown where available.
+
+| Project | Engineering focus | Explore |
 | :--- | :--- | :--- |
-| **CoreFix** | Bilingual maintenance simulator · 64 modeled faults · diagnostics and scoring | [Source](https://github.com/iamBELMO/corefix) · [Demo](https://iambelmo.github.io/corefix/) |
-| **DUKO** | Multiplayer web game · server-side game rules · sessions · documented automated tests | [Source](https://github.com/iamBELMO/DUKO) · [Demo](https://iambelmo.github.io/DUKO/) |
-| **ZERO_TRACE** | Cybersecurity-themed educational puzzle game · 20 simulated missions | [Source](https://github.com/iamBELMO/ZERO_TRACE) · [Demo](https://iambelmo.github.io/ZERO_TRACE/) |
-| **BMOX** | Bilingual career platform · React Native, Expo, TypeScript, Supabase | [Demo](https://bmox.expo.app/) |
-| **BELMO Portfolio** | Bilingual static engineering portfolio · 12 public pages · structured metadata | [Source](https://github.com/iamBELMO/iambelmo.github.io) · [Website](https://iambelmo.github.io/) |
+| **01 · BELMO CITY 7** | 3D emergency-response simulation · Godot 4, ROS 2 Jazzy, Python · historical validation: 46 Python tests and 8 camera checks | [Project overview](https://iambelmo.github.io/robotics/) · Source private |
+| **02 · Warehouse ROS2** | Autonomous robot simulation · 13 nodes, 8 packages, navigation action, sensing and safety | [Project overview](https://iambelmo.github.io/robotics/) · Source private |
+| **03 · MovieSearch** | Information retrieval · TF-IDF, cosine similarity, preprocessing, cached index and Tkinter | [Project overview](https://iambelmo.github.io/software/) · Source private |
+| **04 · CoreFix** | Interactive maintenance simulator · 64 modeled faults, diagnostics and scoring | [Source](https://github.com/iamBELMO/corefix) · [Demo](https://iambelmo.github.io/corefix/) |
+| **05 · DUKO** | Multiplayer web application · TypeScript, server-side game rules, sessions and persistence | [Source](https://github.com/iamBELMO/DUKO) · [Demo](https://iambelmo.github.io/DUKO/) |
+| **06 · ZERO_TRACE** | Educational cybersecurity puzzle simulator · 20 fictional missions and local progress | [Source](https://github.com/iamBELMO/ZERO_TRACE) · [Demo](https://iambelmo.github.io/ZERO_TRACE/) |
+
+**More work:** [BMOX](https://bmox.expo.app/) · [Bilingual portfolio source](https://github.com/iamBELMO/iambelmo.github.io) · [Elemental Nexus](https://iambelmo.github.io/robotics/) · [Medical AI research](https://iambelmo.github.io/research/)
 
 ## Research & robotics
 
