@@ -33,6 +33,21 @@ Six selected projects showing robotics, applied AI, full-stack development and i
 
 **More work:** [BMOX](https://bmox.expo.app/) · [Bilingual portfolio source](https://github.com/iamBELMO/iambelmo.github.io) · [Elemental Nexus](https://iambelmo.github.io/robotics/) · [Medical AI research](https://iambelmo.github.io/research/)
 
+## December 2026 — latest engineering work
+
+| Project | Contribution and documented evidence |
+| :--- | :--- |
+| **PHARMA GUARDIAN** | Agentic AI for synthetic pharmacy inventory; RoboCraft 2.0.0 Phase 2 qualification. v1.0.1: 200 SKUs, 72,000 synthetic demand records, 41 reported passing tests, 87.5% stockout recall; forecast MAE 4.155 vs 12.5175 baseline. |
+| **BELMO SKYFORGE** | Civilian search-and-rescue swarm research simulation, 30 drones, Godot 4 and ROS 2 Jazzy; designed 34-node architecture. Live ROS integration and physical flight unverified. |
+| **Elemental Nexus — Week 2** | Random and deterministic exploration policies, recording and replay; 155 reported passing tests. PPO training remains a research objective. |
+| **Driver Drowsiness Detection** | Technical project support: Python, OpenCV, MediaPipe and EAR-based eye-closure warning. Eight reported software checks; camera and audio operation unverified. Educational prototype, not a validated safety system. |
+| **ROS 2 Jazzy Beginner Guide** | 19-page practical educational resource covering nodes, topics, services, actions and terminal exercises. Formal adoption not confirmed. |
+| **DUKO CLUB** | TypeScript, Cloudflare Workers, D1; 57 reported passing tests. [Source](https://github.com/iamBELMO/DUKO) · [Demo](https://iambelmo.github.io/DUKO/). |
+
+[Full project update (English)](https://iambelmo.github.io/#december-projects) · [التحديث بالعربية](https://iambelmo.github.io/ar/#december-projects)
+
+The figures are from project documentation; no fresh integration testing is claimed. Some source repositories are not publicly available.
+
 ## Research & robotics
 
 | Area | Project and reported outcome |
