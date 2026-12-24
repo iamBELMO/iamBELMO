@@ -8,7 +8,7 @@ I build intelligent systems, robotics simulations and practical software. Fourth
 
 ## [BELMO LABS · Explore the source](labs/)
 
-[SKYFORGE](labs/skyforge/) · [ESP Studio](labs/esp/) · [Blind chess](labs/blind-chess/) · [VECTOR](labs/air-hockey/) · [All 12 experiments](labs/)
+[SKYFORGE](labs/skyforge/) · [ESP Studio](labs/esp/) · [Blind chess](labs/blind-chess/) · [VECTOR](labs/air-hockey/) · [All 14 projects](labs/)
 
 ## Selected work
 

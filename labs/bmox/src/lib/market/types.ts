@@ -1,0 +1,14 @@
+export type MarketKind = 'software' | 'hardware' | 'design' | 'research' | 'education' | 'other';
+export type ProjectStatus = 'draft' | 'pending' | 'published' | 'returned' | 'hidden' | 'archived';
+export type OrderStatus = 'requested' | 'quoted' | 'accepted' | 'delivered' | 'completed' | 'disputed' | 'cancelled' | 'declined';
+export type RequestMode = 'ready' | 'custom' | 'similar';
+export type ProjectInput = { title: string; summary: string; description: string; field_slug: string; kind: MarketKind; tools: string[]; price: number; hours: number; deliverables: string; requirements: string; support: string; license: 'personal' | 'commercial'; demo_url: string; video_url: string; preview_paths: string[]; rights_confirmed: boolean };
+export type TeamMember = { user_id: string; name: string; contribution: string; consent: 'pending' | 'accepted' | 'declined' };
+export type MarketReview = { rating: number; body: string; full_name: string; created_at: string };
+export type MarketProject = ProjectInput & { id: string; owner_id: string; seller_name: string; status: ProjectStatus; review_note: string; revision: number; featured: boolean; team: TeamMember[]; rating: number | null; review_count: number; created_at: string; updated_at: string; reviews?: MarketReview[] };
+export type MarketFile = { path: string; name: string };
+export type MarketMessage = { id: string; seq: number; sender_id: string; kind: 'event' | 'message'; body: string; created_at: string };
+export type MarketOrder = { id: string; project_id: string; buyer_id: string; seller_id: string; buyer_name: string; seller_name: string; mode: RequestMode; request: string; status: OrderStatus; revision: number; revisions_used: number; due_at: string | null; created_at: string; snapshot: Pick<ProjectInput,'title' | 'summary' | 'price' | 'deliverables' | 'requirements' | 'support' | 'license'>; quote: { price: number; days: number; revisions: number; scope: string; expires_at: string } | null; delivery: { note: string; files: MarketFile[]; submitted_at: string } | null; messages: MarketMessage[]; review: MarketReview | null };
+export type OrderSummary = Pick<MarketOrder,'id' | 'project_id' | 'buyer_id' | 'seller_id' | 'mode' | 'status'> & { title: string; price: string | null; updated_at: string };
+export type TeamInvitation = { project_id: string; title: string; contribution: string; consent: string; revision: number };
+export type AdminMarketItem = { id: string; project_id?: string; title: string; revision: number; status: string; reason?: string; summary?: string; price?: number };

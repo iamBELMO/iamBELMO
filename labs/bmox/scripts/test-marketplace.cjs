@@ -1,0 +1,8 @@
+const fs=require('node:fs'),ts=require('typescript'),vm=require('node:vm'),assert=require('node:assert/strict');
+const scope={exports:{},URL,Intl};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/market/domain.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,scope);
+const d=scope.exports;
+assert.equal(d.safeMarketUrl('javascript:alert(1)'),null);assert.equal(d.safeMarketUrl('https://user:pass@example.test'),null);assert.equal(d.safeMarketUrl('https://example.test\\evil'),null);assert.equal(d.safeMarketUrl('https://example.test/demo'),'https://example.test/demo');
+assert.equal(d.parseAmount('٣٥٫٥٠'),35.5);assert.equal(d.parseAmount('-3'),null);assert.equal(d.parseAmount('Infinity'),null);assert.equal(d.parseAmount('50000.01'),null);assert.equal(d.parseAmount('2.555'),null);assert.equal(d.parseAmount(''),null);assert.equal(d.parseAmount('0'),0);
+assert.deepEqual(Array.from(d.orderActions('delivered',false,0)),['complete','dispute']);assert.deepEqual(Array.from(d.orderActions('completed',true,2)),[]);assert.deepEqual(Array.from(d.orderActions('quoted',true,2)),['quote','decline']);assert.ok(!d.orderActions('delivered',true,2).includes('complete'));
+const input=d.projectInput({...d.blankProject(),status:'published',owner_id:'fake',revision:100,featured:true});assert.equal('owner_id' in input,false);assert.equal('featured' in input,false);assert.equal('status' in input,false);assert.equal(input.field_slug,'');
+console.log('PASS marketplace domain: Arabic amounts, safe demo URLs, actor-specific transitions, completed-order actions and exclusion of server-owned fields.');

@@ -1,0 +1,14 @@
+:root { --bmox-focus: #B93715; color-scheme: light dark; }
+button:focus-visible, [role="button"]:focus-visible, [role="tab"]:focus-visible,
+[role="checkbox"]:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid var(--bmox-focus); outline-offset: 3px;
+}
+input, textarea { caret-color: var(--bmox-focus); }
+::selection { background: #F4E6DF; color: #191C1A; }
+html, body, #root { min-height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  button, [role="button"], [role="tab"] { transition: background-color 140ms ease, box-shadow 140ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

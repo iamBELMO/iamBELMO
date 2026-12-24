@@ -31,6 +31,13 @@ Explore the source behind my robotics experiments and engineering reels. Each fo
 | [Earthquake optimizer](earthquake/) | Explore a synthetic building model and verify a candidate design against three waveforms. | Python · NumPy · C++ |
 | [Bridge challenge](bridge/) | Compare baseline and candidate trusses against a moving load in a simplified numerical model. | Python · NumPy |
 
+## Applications and data
+
+| Project | Scope | Tools |
+|---|---|---|
+| [BMOX](bmox/) | Bilingual recruitment and project marketplace, milestone 17 | Expo · Supabase |
+| [NFL Big Data Bowl](nfl-starter/) | Data audit, Parquet conversion and baseline | Python · Polars |
+
 ## Reproducing a run
 
 Clone the repository and enter the experiment folder. Use a separate environment for each project. Run trusted controllers only. The arena folders include public practice kits. Simulation outputs and edited reels do not establish official match results.

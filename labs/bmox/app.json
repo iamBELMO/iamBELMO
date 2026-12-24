@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "BMOX",
+    "slug": "bmox",
+    "description": "A proof-first talent platform for Jordan.",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/bmox-metallic.png",
+    "scheme": "bmox",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "primaryColor": "#334B2C",
+    "ios": {
+      "icon": "./assets/brand/bmox-metallic.png",
+      "bundleIdentifier": "com.bmox.talent",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.bmox.talent",
+      "adaptiveIcon": {
+        "backgroundColor": "#152013",
+        "foregroundImage": "./assets/brand/bmox-metallic.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/brand/bmox-metallic.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#152013",
+          "image": "./assets/brand/bmox-metallic.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#152013",
+            "image": "./assets/brand/bmox-metallic.png"
+          }
+        }
+      ],
+      "expo-sqlite",
+      "expo-localization",
+      "expo-document-picker"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {}
+    }
+  }
+}
