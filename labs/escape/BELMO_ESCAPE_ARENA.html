@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BELMO LABS — The Impossible Escape</title>
+<style>
+:root{color-scheme:dark;--bg:#090c15;--panel:#101625;--line:#263247;--muted:#92a4bb;--teal:#47e8ce}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#182439 0%,#090c15 58%);color:#edf5ff;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,select{font:inherit}main{max-width:1600px;margin:auto;padding:32px 38px 26px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:27px}.brand{font-weight:850;letter-spacing:.24em;font-size:16px;color:#e7f7ff}.brand b{color:var(--teal)}.tag{color:#9fb0c9;font-size:12px;letter-spacing:.12em}h1{font-size:clamp(32px,5vw,65px);letter-spacing:-.055em;line-height:1.02;margin:12px 0 9px;font-weight:850}h1 span{color:var(--teal)}.subtitle{font-size:16px;color:#abc0d3;margin:0 0 26px}.app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.stage{position:relative;border:1px solid #2b3a50;border-radius:23px;overflow:hidden;background:#101827;min-width:0;box-shadow:0 20px 80px #0006}.stageTop{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0;position:relative;z-index:1}.floorTitle{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.025em}.eyebrow{font-size:11px;color:#75c9c3;letter-spacing:.16em;font-weight:800;margin-bottom:6px}.tick{text-align:right;font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}.tick small{display:block;color:#93a6bd;font-size:10px;letter-spacing:.13em;margin-bottom:9px}canvas{width:100%;height:auto;display:block;touch-action:none}.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:4px 24px 18px;color:#afc0d4;font-size:12px}.legend b{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:3px}.side{display:flex;flex-direction:column;gap:13px}.panel{border:1px solid var(--line);background:#101625e8;border-radius:17px;padding:17px}.panel h2{margin:0 0 13px;font-size:13px;font-weight:750;letter-spacing:.07em;color:#d8e7f5}.floor{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:#b8c9dc;background:#151f30;border:1px solid #2a3950;border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer}.floor.active{border-color:#39beae;background:#123631;color:#eafffb}.floor .num{font-size:12px;color:#8ca2b7;font-variant-numeric:tabular-nums}.floor .fname{flex:1;font-weight:750}.floor .state{font-size:10px;color:#96bbc5}.stats{display:flex;gap:8px;margin-bottom:12px}.stat{flex:1;padding:12px 9px;border-radius:11px;background:#0d1320;border:1px solid #243448}.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:21px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.btn{border:1px solid #30425b;background:#1a263a;color:#effbff;border-radius:9px;padding:9px 10px;font-weight:650;cursor:pointer;text-align:center}.btn:hover{background:#27435a}.btn.primary{background:#20776e;border-color:#3ce7cd;color:#edfffc}.btn:disabled{opacity:.45;cursor:default}.wide{width:100%;margin:5px 0}.status{font-size:12px;color:#a8bacb;line-height:1.5;overflow-wrap:anywhere}.status strong{color:var(--teal)}.controls .empty{visibility:hidden}.row{display:flex;gap:7px}.row>*{flex:1;min-width:0}select{padding:9px;background:#0b1422;border:1px solid #33445a;border-radius:9px;color:#e5f7f8}.modelRow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}.swatch{border:1px solid #33445b;background:#0e1725;color:#e5f3ff;border-radius:9px;cursor:pointer;padding:7px 9px;flex:1;font-size:11px}.swatch.selected{border-color:var(--teal)}.swatch i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}footer{color:#7790a7;font-size:11px;display:flex;justify-content:space-between;gap:12px;margin-top:16px}input[type=file]{display:none}.previewNote{font-size:11px;color:#73899e;margin:9px 0 0}.rank{font-size:12px;line-height:1.6;max-height:108px;overflow:auto}
+@media(max-width:1000px){main{padding:22px 16px}.app{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.subtitle{margin-bottom:19px}.stageTop{padding:18px 16px 0}.legend{padding:0 16px 15px}}@media(max-width:550px){.side{grid-template-columns:1fr}header{margin-bottom:12px}.tag{font-size:9px}.floorTitle{font-size:19px}.tick{font-size:25px}.legend{font-size:10px}.brand{font-size:12px}.subtitle{font-size:13px}footer{flex-direction:column}}
+body.poster main{max-width:none;padding:55px 40px}body.poster header{margin-bottom:70px}body.poster h1{font-size:92px;line-height:.95;max-width:950px}body.poster .subtitle{font-size:25px;margin-bottom:34px}body.poster .app{display:block}body.poster .side{display:none}body.poster .stageTop{padding:32px 30px 0}body.poster .floorTitle{font-size:38px}body.poster .eyebrow{font-size:16px}body.poster .tick{font-size:48px}body.poster .tick small{font-size:15px}body.poster .legend{font-size:19px;padding:12px 30px 30px;gap:17px}body.poster .legend b{width:15px;height:15px}body.poster footer{font-size:17px;margin-top:27px}body.poster .posterFoot{display:block} .posterFoot{display:none}.posterFoot{margin-top:48px;border-top:1px solid #334154;padding-top:24px}.posterFoot b{font-size:28px;letter-spacing:.035em}.posterFoot p{color:#b8c9dc;font-size:23px}.posterModels{display:flex;gap:16px;margin-top:26px}.posterModels div{flex:1;border:1px solid #334359;border-radius:18px;background:#111c2e;padding:24px 18px;font-size:23px;font-weight:750;text-align:center}
+</style></head>
+<body><main>
+<header><div class="brand">BELMO <b>LABS</b></div><div class="tag">DETERMINISTIC AI GAME · 01</div></header>
+<h1>THE IMPOSSIBLE<br><span>ESCAPE.</span></h1><p class="subtitle">Three levels. Six energy cores. One way out.</p>
+<div class="app">
+<section class="stage">
+<div class="stageTop"><div><div class="eyebrow" id="floorLabel">LEVEL 01 / 03</div><div class="floorTitle" id="floorTitle">ATRIUM</div></div><div class="tick"><small>GLOBAL TICK</small><span id="tick">000</span></div></div>
+<canvas id="world" role="img" aria-label="Isometric three-dimensional arcade puzzle arena"></canvas>
+<div class="legend"><span><b style="background:#58ffe1"></b>Player</span><span><b style="background:#ffc368"></b>Energy core</span><span><b style="background:#ff557c"></b>Active pulse</span><span><b style="background:#ae91ff"></b>Drone</span><span><b style="background:#5af2a3"></b>Portal</span></div>
+</section>
+<aside class="side">
+<div class="panel"><h2>LEVELS</h2><div id="floors"></div><p class="previewNote">Select a level to inspect its layout.</p></div>
+<div class="panel"><h2>LIVE STATE</h2><div class="stats"><div class="stat"><span>Cores</span><b id="keys">0/2</b></div><div class="stat"><span>Floors</span><b id="done">0/3</b></div></div><div id="state" class="status">Ready. Collect both cores to unlock the portal.</div></div>
+<div class="panel"><h2>MANUAL PLAY</h2><div class="controls"><button class="empty btn" disabled>·</button><button class="btn" data-act="N">↑</button><button class="empty btn" disabled>·</button><button class="btn" data-act="W">←</button><button class="btn" data-act="WAIT">Wait</button><button class="btn" data-act="E">→</button><button class="empty btn" disabled>·</button><button class="btn" data-act="S">↓</button><button class="empty btn" disabled>·</button></div><button class="btn wide" id="reset">Reset</button><p class="previewNote">Arrow keys / WASD · Space to wait</p></div>
+<div class="panel"><h2>MODEL REPLAY</h2><div class="modelRow"><button class="swatch" data-color="#f9a85d"><i style="background:#f9a85d"></i>Claude</button><button class="swatch selected" data-color="#47e8ce"><i style="background:#47e8ce"></i>GPT</button><button class="swatch" data-color="#ae91ff"><i style="background:#ae91ff"></i>Gemini</button></div><label class="btn wide primary" style="display:block" for="upload">Import submission JSON</label><input id="upload" type="file" accept=".json,application/json"><div class="row"><button id="play" class="btn" disabled>Play</button><select id="speed" aria-label="Playback speed"><option value="350">1×</option><option value="125">3×</option><option value="45">8×</option></select></div><p id="result" class="status">No competitor results loaded.</p><div id="rank" class="rank"></div></div>
+</aside></div>
+<section class="posterFoot"><b>WHO WILL GET OUT?</b><p>All competitors face exactly the same virtual arena and rules.</p><div class="posterModels"><div style="color:#f5a965">CLAUDE</div><div style="color:#47e8ce">GPT</div><div style="color:#ab9aff">GEMINI</div></div></section>
+<footer><span>GAME SIMULATION · NOT A REAL SECURITY SYSTEM</span><span>Official scoring: minimum validated ticks</span></footer>
+</main>
+<script>
+const A={
+  "challenge_id": "BELMO-ESCAPE-01",
+  "version": 1,
+  "grid_width": 15,
+  "grid_height": 11,
+  "cycle_ticks": 12,
+  "max_ticks": 500,
+  "floors": [
+    {
+      "id": 1,
+      "name": "ATRIUM",
+      "grid": [
+        "###############",
+        "#.#.......#...#",
+        "#.#.#####.#...#",
+        "#...#...#.....#",
+        "#####...#.....#",
+        "#.........#...#",
+        "#.#.#.#.#.#.###",
+        "#.....#.......#",
+        "#...###...###.#",
+        "#.............#",
+        "###############"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "portal": [
+        13,
+        9
+      ],
+      "cores": [
+        [
+          1,
+          7
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "pulse_tiles": [
+        {
+          "xy": [
+            6,
+            1
+          ],
+          "period": 4,
+          "offset": 2,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            3,
+            8
+          ],
+          "period": 4,
+          "offset": 11,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            5,
+            5
+          ],
+          "period": 6,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            5,
+            9
+          ],
+          "period": 4,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            4,
+            7
+          ],
+          "period": 6,
+          "offset": 10,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            10,
+            7
+          ],
+          "period": 4,
+          "offset": 5,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            8,
+            9
+          ],
+          "period": 6,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            2,
+            5
+          ],
+          "period": 6,
+          "offset": 9,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            12,
+            9
+          ],
+          "period": 6,
+          "offset": 9,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            3,
+            1
+          ],
+          "period": 4,
+          "offset": 3,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            7,
+            4
+          ],
+          "period": 6,
+          "offset": 2,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            10,
+            3
+          ],
+          "period": 4,
+          "offset": 10,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            2,
+            7
+          ],
+          "period": 6,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            1,
+            8
+          ],
+          "period": 6,
+          "offset": 5,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            9,
+            8
+          ],
+          "period": 4,
+          "offset": 10,
+          "active_ticks": 2
+        }
+      ],
+      "drones": [
+        {
+          "loop": [
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "offset": 2
+        },
+        {
+          "loop": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "offset": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "REACTOR",
+      "grid": [
+        "###############",
+        "#...#.........#",
+        "###...#.#####.#",
+        "#.........#...#",
+        "#.###...#.#.###",
+        "#.#.....#.#...#",
+        "#.##.##.#.###.#",
+        "#.............#",
+        "#...#.#...#...#",
+        "#...#.........#",
+        "###############"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "portal": [
+        13,
+        9
+      ],
+      "cores": [
+        [
+          3,
+          9
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "pulse_tiles": [
+        {
+          "xy": [
+            12,
+            5
+          ],
+          "period": 4,
+          "offset": 8,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            6,
+            1
+          ],
+          "period": 4,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            10,
+            1
+          ],
+          "period": 6,
+          "offset": 4,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            7,
+            8
+          ],
+          "period": 6,
+          "offset": 0,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            6,
+            7
+          ],
+          "period": 4,
+          "offset": 2,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            4,
+            5
+          ],
+          "period": 6,
+          "offset": 1,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            8,
+            1
+          ],
+          "period": 4,
+          "offset": 9,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            11,
+            5
+          ],
+          "period": 6,
+          "offset": 8,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            1,
+            3
+          ],
+          "period": 4,
+          "offset": 9,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            10,
+            9
+          ],
+          "period": 6,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            5,
+            8
+          ],
+          "period": 4,
+          "offset": 3,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            7,
+            2
+          ],
+          "period": 6,
+          "offset": 11,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            7,
+            3
+          ],
+          "period": 6,
+          "offset": 4,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            9,
+            8
+          ],
+          "period": 4,
+          "offset": 7,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            11,
+            3
+          ],
+          "period": 4,
+          "offset": 11,
+          "active_ticks": 2
+        }
+      ],
+      "drones": [
+        {
+          "loop": [
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "offset": 1
+        },
+        {
+          "loop": [
+            [
+              11,
+              7
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "offset": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "NEXUS",
+      "grid": [
+        "###############",
+        "#.............#",
+        "#...#..##...#.#",
+        "#...#...#...#.#",
+        "#.#.#####...#.#",
+        "#.#.......#...#",
+        "#.#.#######.#.#",
+        "#.........#...#",
+        "#...###...#..##",
+        "#.....#.......#",
+        "###############"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "portal": [
+        13,
+        9
+      ],
+      "cores": [
+        [
+          5,
+          9
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "pulse_tiles": [
+        {
+          "xy": [
+            6,
+            3
+          ],
+          "period": 4,
+          "offset": 3,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            12,
+            7
+          ],
+          "period": 4,
+          "offset": 8,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            13,
+            5
+          ],
+          "period": 6,
+          "offset": 3,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            12,
+            8
+          ],
+          "period": 4,
+          "offset": 5,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            5,
+            1
+          ],
+          "period": 6,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            3,
+            5
+          ],
+          "period": 4,
+          "offset": 10,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            1,
+            4
+          ],
+          "period": 6,
+          "offset": 6,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            12,
+            9
+          ],
+          "period": 6,
+          "offset": 10,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            5,
+            3
+          ],
+          "period": 6,
+          "offset": 10,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            7,
+            3
+          ],
+          "period": 4,
+          "offset": 3,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            4,
+            5
+          ],
+          "period": 4,
+          "offset": 5,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            6,
+            5
+          ],
+          "period": 4,
+          "offset": 5,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            11,
+            7
+          ],
+          "period": 4,
+          "offset": 2,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            13,
+            4
+          ],
+          "period": 6,
+          "offset": 10,
+          "active_ticks": 2
+        },
+        {
+          "xy": [
+            11,
+            2
+          ],
+          "period": 6,
+          "offset": 5,
+          "active_ticks": 2
+        }
+      ],
+      "drones": [
+        {
+          "loop": [
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "offset": 1
+        },
+        {
+          "loop": [
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "offset": 1
+        }
+      ]
+    }
+  ]
+}
+;
+const dirs={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0],WAIT:[0,0]};
+const eq=(p,x,y)=>p[0]===x&&p[1]===y;
+const initial=()=>[0,...A.floors[0].start,0,0];
+function hazard(f,x,y,t){return f.pulse_tiles.some(p=>eq(p.xy,x,y)&&(t+p.offset)%p.period<p.active_ticks)||f.drones.some(d=>eq(d.loop[(t+d.offset)%d.loop.length],x,y))}
+function step(s,action){let [fi,x,y,mask,t]=s;if(fi>=A.floors.length)throw Error('already complete');if(!Object.hasOwn(dirs,action))throw Error('unknown action');if(t>=A.max_ticks)throw Error('tick limit');const f=A.floors[fi];x+=dirs[action][0];y+=dirs[action][1];t++;if(f.grid[y]?.[x]!=='.')throw Error('wall or boundary');if(hazard(f,x,y,t))throw Error('active game hazard');f.cores.forEach((p,j)=>{if(eq(p,x,y))mask|=1<<j});if(eq(f.portal,x,y)){if(mask!==3)throw Error('portal locked: collect all cores first');fi++;if(fi<A.floors.length){[x,y]=A.floors[fi].start;mask=0}}return [fi,x,y,mask,t]}
+function evaluate(sub){if(!sub||sub.challenge_id!==A.challenge_id||typeof sub.model!=='string'||!sub.model.trim()||!Array.isArray(sub.actions)||sub.actions.some(v=>typeof v!=='string')||sub.actions.length>A.max_ticks)throw Error('Invalid submission format');let s=initial(),trace=[s];for(let i=0;i<sub.actions.length;i++){try{s=step(s,sub.actions[i]);trace.push(s)}catch(e){return {model:sub.model,status:'FAILED',failed_tick:i+1,reason:e.message,valid_ticks:s[4],floors_completed:s[0],trace}}}return {model:sub.model,status:s[0]===3?'ESCAPED':'INCOMPLETE',ticks:s[4],floors_completed:s[0],trace}}
+window.BELMO={arena:A,step,evaluate};
+const c=document.getElementById('world'),ctx=c.getContext('2d');
+const WIDTH=1260,HEIGHT=820; c.width=WIDTH*2;c.height=HEIGHT*2;ctx.scale(2,2);
+let s=initial(),shown=0,dead=false,color='#47e8ce',loaded=null,timer=null,results=[],trail=[],playIndex=0,prevS=null,startAnim=0;
+const $=id=>document.getElementById(id);
+const sx=40,sy=20.5,ox=WIDTH/2-(15-11)*sx/2,oy=151;
+function p(x,y,z=0){return [ox+(x-y)*sx,oy+(x+y)*sy-z]}
+function poly(points,fill,stroke,width=1){ctx.beginPath();points.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function tile(x,y,z,fill,stroke){poly([p(x,y,z),p(x+1,y,z),p(x+1,y+1,z),p(x,y+1,z)],fill,stroke)}
+function box(x,y,w,d,z,h,top,left,right,edge){const a=p(x,y,z+h),b=p(x+w,y,z+h),cc=p(x+w,y+d,z+h),dd=p(x,y+d,z+h);poly([dd,cc,p(x+w,y+d,z),p(x,y+d,z)],left,edge);poly([b,cc,p(x+w,y+d,z),p(x+w,y,z)],right,edge);poly([a,b,cc,dd],top,edge)}
+function glowDot(x,y,r,c0){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function ellipse(x,y,rx,ry,fill,stroke=null,w=1){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
+function line(a,b,c,w=1){ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+function text(t,x,y,size,c0,weight=700,align='center'){ctx.fillStyle=c0;ctx.font='bold '+size+'px Arial';ctx.textAlign=align;ctx.fillText(t,x,y)}
+function core(x,y,phase){const [cx,cy]=p(x+.5,y+.5,5),z=33+Math.sin(phase*.002+x)*4;glowDot(cx,cy,50,'#ffb94838');ellipse(cx,cy,22,9,'#372e21','#f4b952',1.3);const t=[cx,cy-z-21],l=[cx-12,cy-z],r=[cx+12,cy-z],b=[cx,cy-z+18];poly([t,l,b],'#a46c29','#ffc46a');poly([t,r,b],'#ffd985','#fff1b8');line([cx,cy], [cx,cy-z+12],'#ffce6755',2);text('CORE',cx,cy+22,11,'#ffe0a1',800)}
+function drone(x,y,phase){let [a,b]=p(x+.5,y+.5,2);glowDot(a,b,43,'#a384ff3b');ellipse(a,b,23,9,'#31294b','#b99bff');let y2=b-35+Math.sin(phase*.003)*3;line([a,b],[a,y2],'#8d6edc77',2);ellipse(a,y2,20,8,'#43365f','#bbabff',1);ellipse(a,y2-4,12,14,'#766a99','#d3c8ef');ellipse(a,y2-5,8,5,'#cfaeff');ellipse(a-18,y2,5,4,'#d7cdff');ellipse(a+18,y2,5,4,'#d7cdff')}
+function portal(x,y,isOpen){const [a,b]=p(x+.5,y+.5,4),v=isOpen?'#5af2a3':'#ff668d';glowDot(a,b-18,57,isOpen?'#55eaa337':'#ff557c2b');ellipse(a,b,27,13,'#0d2430',v,2);ctx.beginPath();ctx.ellipse(a,b-32,22,35,0,Math.PI,2*Math.PI);ctx.strokeStyle=v;ctx.lineWidth=5;ctx.shadowBlur=15;ctx.shadowColor=v;ctx.stroke();ctx.shadowBlur=0;line([a-22,b-32],[a-22,b],v,5);line([a+22,b-32],[a+22,b],v,5);text(isOpen?'OPEN':'EXIT',a,b+25,11,v,850)}
+function player(x,y,col,phase){const [a,b]=p(x+.5,y+.5,2),yy=b-22;glowDot(a,b-8,61,col+'36');ellipse(a,b,23,11,'#081321',col,2);ellipse(a,yy+15,12,7,'#152936');ellipse(a,yy,16,20,'#dcebf0','#effaff');ellipse(a,yy-3,12,8,'#122436');ellipse(a,yy-3,7,3,col);ellipse(a-15,yy+2,5,10,'#667b92');ellipse(a+15,yy+2,5,10,'#667b92');line([a,yy-20],[a,yy-30],col,2);ellipse(a,yy-31,3,3,col);text('AI',a,b+26,13,col,850)}
+function wall(x,y){
+ let tall=(x===0||x===14||y===0||y===10?31:25)+((x*17+y*13)%3)*3;
+ const grad=(u,v,c1,c2)=>{const g=ctx.createLinearGradient(...u,...v);g.addColorStop(0,c1);g.addColorStop(1,c2);return g};
+ let top=grad(p(x,y,tall),p(x+1,y+1,tall),'#65718a','#394459');
+ let lf=grad(p(x,y+1,tall),p(x+1,y+1,0),'#34465d','#151d2f');
+ let rt=grad(p(x+1,y,tall),p(x+1,y+1,0),'#52627c','#202d44');
+ box(x+.035,y+.035,.93,.93,0,tall,top,lf,rt,'#101827');
+ tile(x+.09,y+.09,tall+.2,grad(p(x,y,tall),p(x+1,y+1,tall),'#77829a','#48536c'),'#9eb3ce50');
+ const a=p(x+.12,y+.967,tall-9),b=p(x+.88,y+.967,tall-9),c=p(x+.88,y+.967,7),d=p(x+.12,y+.967,7);
+ poly([a,b,c,d],grad(a,c,'#1a3551','#0c1424'),'#65798b70');
+ const e=p(x+.967,y+.12,tall-9),f=p(x+.967,y+.88,tall-9),g=p(x+.967,y+.88,7),h=p(x+.967,y+.12,7);
+ poly([e,f,g,h],grad(e,g,'#233e56','#152234'),'#8197aa60');
+ line(a,b,'#9fbad17a',1.6);line(e,f,'#a4c1d677',1.5);
+ if((x+y)%4===0){line(p(x+.20,y+.973,15),p(x+.75,y+.973,15),'#58cfe4',2.7);line(p(x+.97,y+.23,15),p(x+.97,y+.71,15),'#6e8ad0',2)}
+ if((x*3+y)%7===0){for(let i=0;i<4;i++)line(p(x+.22,y+.972,10+i*4),p(x+.73,y+.972,10+i*4),'#87a6c46e',1.2)}
+}
+function render(now=performance.now()){
+ const f=A.floors[shown],t=s[4],isCurrent=shown===s[0]||s[0]===3&&shown===2,mask=shown<s[0]?3:isCurrent?s[3]:0;
+ ctx.clearRect(0,0,WIDTH,HEIGHT);
+ const g=ctx.createRadialGradient(WIDTH*.55,HEIGHT*.4,40,WIDTH*.5,HEIGHT*.5,650);g.addColorStop(0,'#31435a');g.addColorStop(.6,'#1b283b');g.addColorStop(1,'#101827');ctx.fillStyle=g;ctx.fillRect(0,0,WIDTH,HEIGHT);
+ // Subtle perspective stage grid beneath floating platform.
+ for(let i=-9;i<25;i++){line(p(i,-8,-90),p(i,23,-90),'#7697b115',1);line(p(-9,i,-90),p(25,i,-90),'#7697b115',1)}
+ // Lifted island, layered metallic edge rails.
+ box(-.25,-.25,15.5,11.5,-46,35,'#222e43','#111b2b','#1b2a40','#3e526a');
+ box(-.35,-.35,15.7,11.7,-12,10,'#31435b','#23344c','#334a63','#516980');
+ for(let y=0;y<11;y++)for(let x=0;x<15;x++){let noise=(x*37+y*73)%19;let v=35+noise/2;tile(x,y,0,f.grid[y][x]==='#'?'#263246':`rgb(${v},${v+12},${v+26})`,'#687d9630');if(f.grid[y][x]==='.'&&(x+y)%3===0){const [u,vv]=p(x+.5,y+.5,.2);ellipse(u,vv,2,1,'#99c4dc45')}}
+ // Traversed legal steps on displayed level.
+ let currentTrail=trail.filter(q=>q[0]===shown).slice(-90);for(let i=0;i<currentTrail.length;i++){let q=currentTrail[i];tile(q[1]+.16,q[2]+.16,1,color+'35',color+'78')}
+ for(const q of f.pulse_tiles){const [x,y]=q.xy,a=(t+q.offset)%q.period<q.active_ticks;tile(x+.06,y+.06,1,a?'#9d354f':'#1f5261',a?'#ff7296':'#4395a2');let [u,v]=p(x+.5,y+.5,2);if(a)glowDot(u,v,39,'#ff467d48');for(let j=0;j<3;j++)line(p(x+.25+j*.18,y+.2,2),p(x+.25+j*.18,y+.8,2),a?'#f6a2b1':'#64b3c5',1.2)}
+ const [ax,ay]=f.start;tile(ax+.1,ay+.1,2,'#174643','#54d9c9');
+ let xy=isCurrent?[s[1],s[2]]:f.start;
+ if(isCurrent&&prevS&&prevS[0]===s[0]&&s[0]<3){let a=Math.min(1,(now-startAnim)/Math.min(260,Number($('speed').value)*.77));a=a*a*(3-2*a);xy=[prevS[1]+(s[1]-prevS[1])*a,prevS[2]+(s[2]-prevS[2])*a]}
+ const objects=[];
+ for(let y=0;y<11;y++)for(let x=0;x<15;x++)if(f.grid[y][x]==='#')objects.push({depth:x+y,draw:()=>wall(x,y)});
+ f.cores.forEach((q,j)=>{if(!(mask&(1<<j)))objects.push({depth:q[0]+q[1]+.1,draw:()=>core(...q,now)})});
+ objects.push({depth:f.portal[0]+f.portal[1]+.1,draw:()=>portal(...f.portal,mask===3)});
+ for(const d of f.drones){const q=d.loop[(t+d.offset)%d.loop.length];objects.push({depth:q[0]+q[1]+.1,draw:()=>drone(...q,now)})}
+ objects.push({depth:xy[0]+xy[1]+.2,draw:()=>player(...xy,color,now)});
+ objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.draw());
+ if(dead&&isCurrent){text('ATTEMPT ENDED',WIDTH/2,HEIGHT-35,24,'#ff82a1',850)}
+ if(s[0]===3){text('ESCAPED',WIDTH/2,HEIGHT-35,28,'#73ffd5',850)}
+}
+function ui(){const f=A.floors[shown];$('floorLabel').textContent='LEVEL 0'+(shown+1)+' / 03';$('floorTitle').textContent=f.name;$('tick').textContent=String(s[4]).padStart(3,'0');$('keys').textContent=(s[0]===3?2:((s[3]&1)+((s[3]>>1)&1)))+'/2';$('done').textContent=Math.min(3,s[0])+'/3';$('floors').innerHTML=A.floors.map((f,i)=>`<button class="floor ${i===shown?'active':''}" data-floor="${i}"><span class="num">0${i+1}</span><span class="fname">${f.name}</span><span class="state">${i<s[0]?'DONE':i===s[0]?'LIVE':'VIEW'}</span></button>`).join('');for(const el of document.querySelectorAll('[data-floor]'))el.onclick=()=>{shown=Number(el.dataset.floor);ui()};document.querySelectorAll('[data-act]').forEach(b=>b.disabled=dead||s[0]===3||!!timer)}
+function setState(n){prevS=s;s=n;startAnim=performance.now();shown=Math.min(2,s[0]);trail.push(s);ui()}
+function stop(){if(timer)clearTimeout(timer);timer=null;$('play').textContent='Play'}
+function reset(){stop();s=initial();prevS=null;shown=0;trail=[s];dead=false;playIndex=0;$('state').textContent='Ready. Collect both cores to unlock the portal.';ui()}
+function action(a){if(dead||s[0]===3||timer)return;try{setState(step(s,a));$('state').textContent=s[0]===3?'Escaped. '+s[4]+' ticks.':'Move accepted.'}catch(e){dead=true;$('state').textContent='Attempt failed: '+e.message;ui()}}
+function ranks(){const box=$('rank');box.replaceChildren();const sorted=results.slice().sort((a,b)=>(b.status==='ESCAPED')-(a.status==='ESCAPED')||(a.ticks??Infinity)-(b.ticks??Infinity));sorted.forEach(r=>{const div=document.createElement('div');div.textContent=r.model+' · '+r.status+(r.status==='ESCAPED'?' · '+r.ticks+' ticks':'');box.appendChild(div)})}
+$('upload').onchange=async e=>{try{let r=evaluate(JSON.parse(await e.target.files[0].text()));loaded=r;reset();$('play').disabled=false;results=results.filter(x=>x.model!==r.model);results.push(r);ranks();$('result').textContent=r.model+' — '+r.status+(r.status==='ESCAPED'?' · '+r.ticks+' ticks':r.reason?' · '+r.reason:'');}catch(err){$('result').textContent='Rejected: '+err.message;loaded=null;$('play').disabled=true}e.target.value=''};
+function playback(){if(!loaded)return;if(playIndex>=loaded.trace.length-1){stop();dead=loaded.status==='FAILED';$('state').textContent=loaded.status+(loaded.reason?': '+loaded.reason:'');ui();return}playIndex++;setState(loaded.trace[playIndex]);$('state').textContent='Replay: '+loaded.model;timer=setTimeout(playback,Number($('speed').value))}
+$('play').onclick=()=>{if(timer){stop();ui();return}if(playIndex>=loaded.trace.length-1)reset();$('play').textContent='Pause';timer=setTimeout(playback,1);ui()};
+$('reset').onclick=reset;
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>action(b.dataset.act));document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{color=b.dataset.color;document.querySelectorAll('[data-color]').forEach(v=>v.classList.toggle('selected',v===b))});
+window.addEventListener('keydown',e=>{const a={ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E',w:'N',s:'S',a:'W',d:'E',' ':'WAIT'}[e.key];if(a&&!['INPUT','SELECT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();action(a)}});
+if(new URLSearchParams(location.search).has('poster'))document.body.classList.add('poster');
+reset();function loop(t){render(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,10 @@
+# Offline synthetic depot benchmark, never an aircraft command.
+int32 seed
+int32 trials
+---
+bool success
+string report_json
+---
+int32 completed_trials
+int32 total_trials
+float32 progress

@@ -6,6 +6,10 @@ I build intelligent systems, robotics simulations and practical software. Fourth
 
 [Portfolio](https://iambelmo.github.io/) · [Complete project archive](https://iambelmo.github.io/#archive) · [العربية](https://iambelmo.github.io/ar/) · [LinkedIn](https://www.linkedin.com/in/mohammad-zaqaibeh-37a132370) · [Email](mailto:zaqaibehmhd@gmail.com)
 
+## [BELMO LABS · Explore the source](labs/)
+
+[SKYFORGE](labs/skyforge/) · [ESP Studio](labs/esp/) · [Blind chess](labs/blind-chess/) · [VECTOR](labs/air-hockey/) · [All 12 experiments](labs/)
+
 ## Selected work
 
 | Project | Engineering focus | Explore |

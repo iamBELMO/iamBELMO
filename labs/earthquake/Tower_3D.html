@@ -1,0 +1,53 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>BELMO LABS • Earthquake entry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 45%,#193452,#08121e 70%);color:#ecf5ff;font:15px system-ui}main{max-width:970px;margin:auto;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:100vh}canvas{width:100%;height:96vh;touch-action:none;cursor:grab}aside{padding:24px}small{color:#73e3d4;letter-spacing:2px;font:bold 12px monospace}h1{font-size:clamp(30px,4vw,48px);line-height:1.04;margin:18px 0}p{color:#adc2d6;line-height:1.6}section{background:#0b1828cc;border:1px solid #30445d;padding:18px;border-radius:14px;margin:22px 0}h2{margin:0 0 12px;font-size:22px}input{width:100%;accent-color:#73e3d4}article{display:flex;justify-content:space-between;padding:7px 0;font-variant-numeric:tabular-nums}footer{font-size:13px;color:#95adc6}button{background:#19324a;color:white;border:0;padding:9px 16px;cursor:pointer;border-radius:9px}@media(max-width:650px){main{display:block}canvas{height:65vh}aside{padding-top:0}}</style>
+<main><canvas aria-label="Rotatable tower with highlighted story"></canvas><aside>
+<small>BELMO LABS &nbsp; / &nbsp; GPT-6</small><h1>The Impossible<br>Earthquake</h1>
+<p>24 stories &nbsp; · &nbsp; 84 m &nbsp; · &nbsp; 144 credits</p>
+<button onclick="angle-=.4;draw()">↶ Rotate</button> <button onclick="angle+=.4;draw()">Rotate ↷</button>
+<section><h2 id="level"></h2><input aria-label="Story" type=range min=1 max=24 value=11 oninput="draw()"><div id="stats"></div></section>
+<small>SIMULATED LIMITS &nbsp; / &nbsp; PGA</small>
+<div id="limits"></div><p>Drag the tower to rotate it. Use the slider to inspect each story.</p>
+<footer>Each colored symbol represents one module. Bay locations and tower width are illustrative. Only the story totals enter the shear model.</footer>
+</aside></main><script>
+const data=[{"floor": 1, "A": 0, "B": 4, "C": 0}, {"floor": 2, "A": 3, "B": 0, "C": 1}, {"floor": 3, "A": 1, "B": 0, "C": 1}, {"floor": 4, "A": 0, "B": 0, "C": 1}, {"floor": 5, "A": 0, "B": 0, "C": 1}, {"floor": 6, "A": 1, "B": 0, "C": 1}, {"floor": 7, "A": 1, "B": 0, "C": 1}, {"floor": 8, "A": 1, "B": 0, "C": 1}, {"floor": 9, "A": 1, "B": 0, "C": 1}, {"floor": 10, "A": 1, "B": 0, "C": 1}, {"floor": 11, "A": 2, "B": 0, "C": 1}, {"floor": 12, "A": 2, "B": 1, "C": 1}, {"floor": 13, "A": 4, "B": 2, "C": 0}, {"floor": 14, "A": 1, "B": 4, "C": 0}, {"floor": 15, "A": 0, "B": 5, "C": 0}, {"floor": 16, "A": 0, "B": 5, "C": 0}, {"floor": 17, "A": 1, "B": 4, "C": 0}, {"floor": 18, "A": 0, "B": 5, "C": 0}, {"floor": 19, "A": 0, "B": 4, "C": 0}, {"floor": 20, "A": 0, "B": 4, "C": 0}, {"floor": 21, "A": 0, "B": 3, "C": 0}, {"floor": 22, "A": 0, "B": 3, "C": 0}, {"floor": 23, "A": 1, "B": 1, "C": 0}, {"floor": 24, "A": 1, "B": 0, "C": 0}],scales=[0.3372944579113305, 0.37947563458414973, 0.33733764474390465],canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=document.querySelector('input'),colors=['#64ebdb','#ffb761','#c094ff'];
+let angle=.42,start=null;
+function row(a,b,color='white'){return '<article style="color:'+color+'"><span>'+a+'</span><b>'+b+'</b></article>'}
+document.querySelector('#limits').innerHTML=scales.map((x,i)=>row('Wave '+'ABC'[i],x.toFixed(6)+' g',x===Math.min(...scales)?'#73e3d4':'white')).join('')
+function draw(){
+let W=canvas.clientWidth,H=canvas.clientHeight,r=devicePixelRatio,n=+slider.value;
+canvas.width=W*r;canvas.height=H*r;ctx.scale(r,r);ctx.translate(W/2,H/2);
+let z=Math.min(H/100,W/43),c=Math.cos(angle),s=Math.sin(angle);
+function pt(x,y,h){return [z*(x*c-y*s),z*(42-h+.22*(x*s+y*c))]}
+function path(points,color,width=0){ctx.beginPath();points.forEach(p=>ctx.lineTo(...p));if(width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}}
+let corners=[[-10,-10],[10,-10],[10,10],[-10,10]];
+for(let i=0;i<=24;i++){
+let h=i*3.5;
+if(i){
+let {A,B,C}=data[i-1],mods=[...Array(A).fill(0),...Array(B).fill(1),...Array(C).fill(2)];
+for(let j=0;j<4;j++){
+let [x,y]=corners[j],[X,Y]=corners[(j+1)%4];
+if((x+X)*s+(y+Y)*c<=0)continue;
+let P=(u,v)=>pt(x+(X-x)*u/4,y+(Y-y)*u/4,h-3.5+v*3.5)
+path([P(0,0),P(4,0),P(4,1),P(0,1)],i==n?'#497291':j%2?'#132639':'#203d56')
+for(let b=0;b<4;b++){
+path([P(b,0),P(b,1)],'#8099ad',1)
+let m=mods[[0,4,2,6,1,5,3,7][j%2*4+b]]
+if(m===undefined)continue;
+for(let q of m==1?[i%2]:[0,1])path([P(b,q),P(b+1,1-q)],colors[m],z*(m==2?.39:.21))
+if(m==2)path([P(b+.5,0),P(b+.5,1)],colors[m],z*.32)
+}
+path([P(4,0),P(4,1)],'#a2bcd1',1.2)
+}}
+let slab=corners.map(([x,y])=>pt(x,y,h))
+path(slab,i===24?'#809bb3':'#334d66');path([...slab,slab[0]],i===n||i===n-1?'white':'#91aec5',i===n||i===n-1?2:1)
+}
+ctx.fillStyle='white';ctx.font='bold 13px monospace';ctx.fillText('F'+n,15*z,(42-(n-.5)*3.5)*z)
+let {A,B,C}=data[n-1]
+document.querySelector('#level').textContent='Story '+n+'  ·  '+(A+2*B+3*C)+' credits'
+document.querySelector('#stats').innerHTML=row('A   X bracing',A,colors[0])+row('B   Diagonal',B,colors[1])+row('C   Heavy',C,colors[2])+row('Stiffness',(60+20*A+45*B+55*C)+' MN/m')+row('Strength',(1.8+.8*A+1.4*B+2.7*C).toFixed(1)+' MN')
+}
+canvas.onpointerdown=e=>{start=e.clientX;canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(start!==null){angle+=(e.clientX-start)*.01;start=e.clientX;draw()}}
+canvas.onlostpointercapture=()=>start=null;window.onresize=draw;draw()
+</script></html>

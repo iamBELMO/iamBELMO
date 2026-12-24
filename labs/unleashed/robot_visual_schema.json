@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Run validation.py for coupled budget, mounting and geometry constraints.",
+  "type": "object",
+  "properties": {
+    "palette": {
+      "type": "object",
+      "properties": {
+        "shell": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "stripe": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "metal": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "tool": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "rubber": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        }
+      },
+      "required": [
+        "shell",
+        "stripe",
+        "metal",
+        "tool",
+        "rubber"
+      ],
+      "additionalProperties": false
+    },
+    "finish": {
+      "enum": [
+        "brushed",
+        "satin",
+        "paint",
+        "carbon"
+      ]
+    },
+    "hub": {
+      "enum": [
+        "slotted",
+        "solid",
+        "spoked"
+      ]
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "primitive": {
+            "enum": [
+              "block",
+              "vent",
+              "bolt",
+              "drum",
+              "wedge"
+            ]
+          },
+          "x": {
+            "type": "number",
+            "minimum": -0.64,
+            "maximum": 0.64
+          },
+          "y": {
+            "type": "number",
+            "minimum": -0.47,
+            "maximum": 0.47
+          },
+          "length": {
+            "type": "number",
+            "minimum": 0.016,
+            "maximum": 0.64
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0.016,
+            "maximum": 0.54
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0.006,
+            "maximum": 0.12
+          },
+          "yaw": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "material": {
+            "enum": [
+              "shell",
+              "stripe",
+              "metal",
+              "rubber",
+              "tool"
+            ]
+          }
+        },
+        "required": [
+          "primitive",
+          "x",
+          "y",
+          "length",
+          "width",
+          "height",
+          "yaw",
+          "material"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "palette",
+    "finish",
+    "hub",
+    "details"
+  ],
+  "additionalProperties": false
+}

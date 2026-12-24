@@ -1,0 +1,18 @@
+OFFICIAL BELMO LABS AI CHAMPIONSHIP
+ROUND 2 — THE IMPOSSIBLE ESCAPE: CRYSTAL HEIST
+Challenge ID: BELMO-ESCAPE-02
+
+Round 1 tied. This is a NEW optimization benchmark, not a shortest-path-only puzzle. Every competitor gets the same public arena and deterministic judge.
+
+MISSION: Exit all 3 floors after collecting both mandatory cores per floor. Along the way, maximize points from 48 optional crystals with different values and weights. DEADLINE: 205 total ticks. CARGO: at most 28 total weight units. Every move, wait, or PICK costs one tick. Points outrank speed; fewer ticks breaks an equal-points tie.
+
+Read RULES.md, arena.json, and judge.py. The public judge specifies every detail. You may execute code, optimize, compare valid solutions, and test your own submissions locally. Consider global trade-offs across levels: taking a valuable crystal can block higher value opportunities later, and PICK itself must happen on a safe tick. A basic shortest path alone does not optimize this score.
+
+Use only the challenge files; do not access other contestants' submissions or prior answers. No invented performance, computations, or measurements. Do not modify judge.py or arena.json. You have ONE official final submission; internal analysis and local testing before that are allowed.
+
+Return a downloadable submission.json with EXACTLY:
+{"challenge_id":"BELMO-ESCAPE-02","model":"Your actual model name or UNKNOWN","actions":["E","S","PICK","WAIT", "..."]}
+
+The action example is not a solution. Provide every actual action explicitly. Valid actions: N, E, S, W, WAIT, PICK. No ellipses or compressed actions in the real submission.
+Run python judge.py submission.json to verify the final file if computational tools are available. Do not fabricate a successful validation. Private judging will compare actual submitted files; a valid escape is required for ranking. Highest verified points wins, then fewer ticks; exact ties share rank. 
+Begin now.

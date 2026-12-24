@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Run validation.py for coupled budget, mounting and geometry constraints.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{1,17}$",
+      "maxLength": 18
+    },
+    "chassis": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "number",
+          "minimum": 0.82,
+          "maximum": 1.28
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.56,
+          "maximum": 0.94
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.21,
+          "maximum": 0.42
+        },
+        "front_cut": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.22
+        },
+        "rear_cut": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.22
+        },
+        "frame": {
+          "type": "number",
+          "minimum": 19,
+          "maximum": 36
+        }
+      },
+      "required": [
+        "length",
+        "width",
+        "height",
+        "front_cut",
+        "rear_cut",
+        "frame"
+      ],
+      "additionalProperties": false
+    },
+    "drive": {
+      "type": "object",
+      "properties": {
+        "pairs": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.115,
+          "maximum": 0.19
+        },
+        "tire": {
+          "type": "number",
+          "minimum": 0.075,
+          "maximum": 0.145
+        },
+        "grip": {
+          "type": "number",
+          "minimum": 0.78,
+          "maximum": 1.18
+        },
+        "power": {
+          "type": "number",
+          "minimum": 22,
+          "maximum": 52
+        },
+        "gearing": {
+          "type": "number",
+          "minimum": 0.72,
+          "maximum": 1.18
+        }
+      },
+      "required": [
+        "pairs",
+        "radius",
+        "tire",
+        "grip",
+        "power",
+        "gearing"
+      ],
+      "additionalProperties": false
+    },
+    "armor": {
+      "type": "object",
+      "properties": {
+        "front": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 28
+        },
+        "left": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 28
+        },
+        "rear": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 28
+        },
+        "right": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 28
+        }
+      },
+      "required": [
+        "front",
+        "left",
+        "rear",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "weapon": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "vertical",
+            "horizontal",
+            "hammer",
+            "flipper",
+            "lift",
+            "shield"
+          ]
+        },
+        "reach": {
+          "type": "number",
+          "minimum": 0.26,
+          "maximum": 0.52
+        },
+        "span": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.68
+        },
+        "power": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 50
+        },
+        "housing": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 22
+        }
+      },
+      "required": [
+        "kind",
+        "reach",
+        "span",
+        "power",
+        "housing"
+      ],
+      "additionalProperties": false
+    },
+    "energy": {
+      "type": "number",
+      "minimum": 800,
+      "maximum": 1650
+    }
+  },
+  "required": [
+    "name",
+    "chassis",
+    "drive",
+    "armor",
+    "weapon",
+    "energy"
+  ],
+  "additionalProperties": false
+}

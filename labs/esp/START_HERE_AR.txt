@@ -1,0 +1,24 @@
+BELMO ESP — V5
+النسخة المصدرية المطابقة للنسخة المنشورة.
+https://belmo-esp.max083522.chatgpt.site
+
+لتشغيل الواجهة الجاهزة من دون تثبيت npm:
+cd BELMO_ESP_V5/dist
+python3 -m http.server 8765 --bind 127.0.0.1
+ثم افتح http://127.0.0.1:8765
+
+للتطوير (Node.js 24):
+cd BELMO_ESP_V5
+npm ci
+npm run start
+
+للفحص والبناء:
+npm run typecheck
+node --experimental-strip-types test.mjs
+node --experimental-strip-types tests/ai.test.mjs
+npm run build
+
+التوليد المباشر يعتمد على اتصال الإنترنت وحساب Puter وحصته.
+ارفع ملفات Arduino من Arduino IDE بعد مطابقة التوصيلات والموديلات.
+لا يتضمن الملف node_modules أو بيانات الدخول أو تاريخ Git.
+اقرأ README_AR.md للتفاصيل والقيود.

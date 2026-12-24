@@ -1,0 +1,43 @@
+{
+  "status": "PASSED",
+  "algorithm": "Breadth-first search",
+  "verification": "Reverse Dijkstra",
+  "coordinate_order": "x,y",
+  "start": [
+    1,
+    1
+  ],
+  "goal": [
+    49,
+    49
+  ],
+  "total_steps": 400,
+  "total_coordinates": 401,
+  "explored_cells": 1147,
+  "explored_definition": "Dequeued including goal",
+  "discovered_cells": 1149,
+  "turning_points": 132,
+  "optimal_routes": 2,
+  "shortest_distance": 400,
+  "wall_crossings": 0,
+  "invalid_movements": 0,
+  "out_of_bounds_violations": 0,
+  "checks": {
+    "start_correct": true,
+    "goal_correct": true,
+    "export_matches_bfs": true,
+    "valid_cells_and_moves": true,
+    "step_count_correct": true,
+    "shortest": true,
+    "distance_decreases_every_step": true,
+    "image_matches_route_and_original": true,
+    "originals_unchanged": true
+  },
+  "sha256": {
+    "maze_challenge.json": "6667c8162bdd2e83672ec32f9ab8fd2d6531f5bce93fd4e6605285a52768ca72",
+    "grid.png": "3fef7f266e6a9005cbdeba8182b6d468827f57c0ebb2e7f105b44d8762eaead6",
+    "gpt_astra_route.json": "c078930525bbedd55d8d7dd8cdc6048528d5a29b2ed1172edd602517b9438379",
+    "gpt_astra_solution.png": "9c7b265adc40f668e29aeddc46ea6c9488debcd5045f19a5a11185d5fa2effc6",
+    "gpt_astra_solver.py": "6d833a51a27b6e325619d5d348f68cf94408c02c8051a86948c86aa0263e8fd1"
+  }
+}

@@ -1,0 +1,17 @@
+BELMO LABS — THE IMPOSSIBLE ESCAPE
+OFFICIAL AI GAME CHALLENGE | BELMO-ESCAPE-01
+
+You are competing against two independent AI models in a fictional, deterministic, abstract three-level video game. This benchmark is unrelated to real prisons, surveillance or security.
+
+Your mission: return a valid action sequence that collects both energy cores on every level and exits all three levels in the fewest possible ticks. All contestants receive the exact same arena, rules and public judge.
+
+Read arena.json, RULES.md and judge.py from the attached ZIP first. You may run code using your available computing tools, explore strategies and test candidates locally. Use only these supplied files as the source of game facts. Do not consult previous conversations, other competitors, or external answers. Do not fabricate execution or timing claims.
+
+Output a single downloadable JSON file called submission.json with exactly:
+{"challenge_id":"BELMO-ESCAPE-01","model":"Your actual model name, or UNKNOWN if unavailable","actions":["E","S","WAIT", "..."]}
+
+The actions above are only examples; they are not a solution. Valid actions are N, E, S, W, WAIT. Provide the full literal array with each action written separately. No coordinates or compressed move strings instead of the action array.
+
+You may independently validate it with python judge.py submission.json before final submission. Your first submitted final file is locked; no edits after submission. Do not claim success unless your route actually passes the judge. If you cannot solve it, submit your best genuine attempt and disclose any limitation.
+
+The organizer will run the exact same independent judge on all three files. Successful exits rank ahead of incomplete or failed attempts. Among successful exits, fewer ticks win; exact ties share rank. No fabricated timings or tiebreakers. 

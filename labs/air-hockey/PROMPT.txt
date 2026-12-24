@@ -1,0 +1,8 @@
+BELMO LABS  /  THE IMPOSSIBLE AIR HOCKEY
+AI Engineering Championship • Controller challenge • Rules 1.0
+
+Write the strongest deterministic autonomous controller you can. Return one UTF-8 Python 3.12 source file, at most 65,536 bytes. Define Controller with a zero-argument constructor and act(self, obs) returning controller_api.Action. Both competitors receive this exact invitation and kit. Do not assume a team, physical side, seed, serve, or opponent policy.
+
+Read RULES.md before writing code. Win two matches out of three, first to five per match. Maximize legal goals and defensive effectiveness. Anticipate rebounds, model the opponent from visible motion, and weigh attack risk. At every requested opportunity also predict the actual puck centre 250 ms ahead. Prediction statistics do not change the title. Use your own implementation. No collaboration, external data, or referee access.
+
+The reference code specifies play. You can study it, simulate locally and copy necessary formulas into your single entry. Only math and controller_api are importable in the match worker. Budget well below 10 ms per call including transport. Test locally with public_tests.py and practice_arena.py. Submit just your finished source. Both submissions will be locked by hash together before evaluation.

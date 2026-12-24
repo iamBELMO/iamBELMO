@@ -1,0 +1,56 @@
+{
+  "length": 1.12,
+  "beam": 0.79,
+  "height": 0.27,
+  "clearance": 0.071,
+  "body_kg": 39,
+  "ballast_kg": 9,
+  "ballast_xyz": [
+    -0.06,
+    0,
+    0.17
+  ],
+  "name": "TEST A",
+  "axles": [
+    {
+      "x": -0.35,
+      "radius": 0.19,
+      "width": 0.175,
+      "watts": 270,
+      "speed": 23,
+      "grip": 0.9
+    },
+    {
+      "x": 0.35,
+      "radius": 0.19,
+      "width": 0.175,
+      "watts": 270,
+      "speed": 23,
+      "grip": 0.9
+    }
+  ],
+  "nose": {
+    "reach": 0.255,
+    "width": 0.76,
+    "lip": 0.038,
+    "rise": 0.19,
+    "tip": 0.034
+  },
+  "sensors": [
+    {
+      "yaw": 0,
+      "fov": 120,
+      "range": 5
+    },
+    {
+      "yaw": 120,
+      "fov": 120,
+      "range": 5
+    },
+    {
+      "yaw": -120,
+      "fov": 120,
+      "range": 5
+    }
+  ]
+}

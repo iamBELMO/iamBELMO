@@ -1,0 +1,184 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][ A-Za-z0-9-]{1,15}$",
+      "maxLength": 16
+    },
+    "length": {
+      "type": "number",
+      "minimum": 0.78,
+      "maximum": 1.52
+    },
+    "beam": {
+      "type": "number",
+      "minimum": 0.42,
+      "maximum": 1.03
+    },
+    "height": {
+      "type": "number",
+      "minimum": 0.18,
+      "maximum": 0.43
+    },
+    "clearance": {
+      "type": "number",
+      "minimum": 0.045,
+      "maximum": 0.115
+    },
+    "body_kg": {
+      "type": "number",
+      "minimum": 22,
+      "maximum": 62
+    },
+    "ballast_kg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "ballast_xyz": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -0.72,
+        "maximum": 0.72
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "axles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": -0.65,
+            "maximum": 0.65
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 0.12,
+            "maximum": 0.25
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0.085,
+            "maximum": 0.21
+          },
+          "watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 400
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 15,
+            "maximum": 50
+          },
+          "grip": {
+            "enum": [
+              0.72,
+              0.9,
+              1.05
+            ]
+          }
+        },
+        "required": [
+          "x",
+          "radius",
+          "width",
+          "watts",
+          "speed",
+          "grip"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 4
+    },
+    "nose": {
+      "type": "object",
+      "properties": {
+        "reach": {
+          "type": "number",
+          "minimum": 0.06,
+          "maximum": 0.38
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.38,
+          "maximum": 1.38
+        },
+        "lip": {
+          "type": "number",
+          "minimum": 0.014,
+          "maximum": 0.115
+        },
+        "rise": {
+          "type": "number",
+          "minimum": 0.045,
+          "maximum": 0.28
+        },
+        "tip": {
+          "type": "number",
+          "minimum": 0.012,
+          "maximum": 0.22
+        }
+      },
+      "required": [
+        "reach",
+        "width",
+        "lip",
+        "rise",
+        "tip"
+      ],
+      "additionalProperties": false
+    },
+    "sensors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "yaw": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "fov": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 180
+          },
+          "range": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "yaw",
+          "fov",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "name",
+    "length",
+    "beam",
+    "height",
+    "clearance",
+    "body_kg",
+    "ballast_kg",
+    "ballast_xyz",
+    "axles",
+    "nose",
+    "sensors"
+  ],
+  "additionalProperties": false
+}

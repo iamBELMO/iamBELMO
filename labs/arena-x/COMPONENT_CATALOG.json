@@ -1,0 +1,22 @@
+{
+  "radius": 3.9,
+  "mass_limit": 86,
+  "energy_J": 20000,
+  "power_W": 1200,
+  "max_size": [
+    1.8,
+    1.5,
+    0.57
+  ],
+  "material_credits": 120,
+  "sensor_degree_metres": 1800,
+  "axle_limit": 4,
+  "controller_Hz": 30,
+  "deadline_ms": 20,
+  "memory_MiB": 96,
+  "physics_Hz": 9600,
+  "decision_window_ticks": 4800,
+  "round_seconds": 60,
+  "reply_bytes": 1024,
+  "resource_cpu_seconds": 36
+}
